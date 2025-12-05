@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soul Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --card:#11162a;
+      --text:#e8f1ff;
+      --accent:#00e5ff;
+      --accent2:#ff2ddf;
+      --muted:#9bb3c7;
+      --success:#2af598;
+      --warn:#ffd166;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0; padding:0;
+      background: radial-gradient(1200px 600px at 20% -10%, #0d1326 0%, #0b0f1a 40%, #070a14 100%);
+      color:var(--text);
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height:100%;
+    }
+    .container{
+      max-width:960px; margin:0 auto; padding:24px;
+    }
+    .header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px;
+    }
+    .brand-icon{
+      width:40px; height:40px; border-radius:12px;
+      background:
+        radial-gradient(60% 60% at 50% 30%, var(--accent) 0%, transparent 60%),
+        radial-gradient(60% 60% at 60% 70%, var(--accent2) 0%, transparent 60%),
+        linear-gradient(140deg, #081022, #16213e 60%, #0b1227);
+      box-shadow: 0 0 16px rgba(0,229,255,.55), 0 0 28px rgba(255,45,223,.35);
+    }
+    .title{
+      font-size:1.6rem; font-weight:600; letter-spacing:.4px;
+      text-shadow: 0 0 8px rgba(0,229,255,.35), 0 0 16px rgba(255,45,223,.25);
+    }
+    .signout{
+      display:flex; align-items:center; gap:10px;
+    }
+    .btn{
+      border:none; cursor:pointer; font-weight:600; letter-spacing:.3px;
+      color:#051019; background:linear-gradient(135deg, var(--accent), #66fff7);
+      padding:10px 16px; border-radius:12px;
+      box-shadow: 0 0 12px rgba(0,229,255,.45);
+      transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.05) saturate(1.1); }
+    .btn-outline{
+      background: transparent; color:var(--text); border:1px solid rgba(255,255,255,.12);
+      padding:10px 14px; border-radius:12px;
+    }
+    .grid{
+      display:grid; gap:16px; margin:16px 0 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card{
+      position:relative; border-radius:16px; padding:16px;
+      background: linear-gradient(180deg, rgba(17,22,42,.85), rgba(12,17,32,.85));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow: 0 0 22px rgba(0,229,255,.08), inset 0 0 28px rgba(255,45,223,.06);
+      overflow:hidden;
+    }
+    .card::after{
+      content:""; position:absolute; inset:-1px;
+      border-radius:16px;
+      box-shadow: 0 0 42px rgba(0,229,255,.12);
+      pointer-events:none;
+    }
+    .label{ font-size:.85rem; color:var(--muted); letter-spacing:.6px; text-transform:uppercase; }
+    .value{ font-size:2rem; font-weight:600; margin-top:6px; }
+    .time{ margin-top:10px; display:flex; align-items:center; gap:8px; color:var(--muted); }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      background: rgba(0,229,255,.08); color: var(--accent);
+      border:1px solid rgba(0,229,255,.35); border-radius:999px;
+      padding:6px 10px; font-size:.9rem; font-weight:600;
+      box-shadow: 0 0 12px rgba(0,229,255,.25);
+    }
+    .row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .grow{ flex:1 1 auto; }
+    .generate{
+      width:100%; padding:14px 18px; font-size:1.05rem; border-radius:14px;
+      background: radial-gradient(120% 140% at 20% 10%, #00e5ff 0%, #7af1ff 30%, #00d1ff 60%, #00a0ff 100%);
+      color:#07101a; box-shadow: 0 10px 26px rgba(0,229,255,.28), inset 0 -8px 22px rgba(7,16,26,.35);
+    }
+    .footer{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,.08);
+    }
+    .socials{ display:flex; gap:12px; }
+    .icon{
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      box-shadow: 0 0 10px rgba(255,45,223,.18);
+      transition: transform .08s ease, box-shadow .2s ease;
+      text-decoration:none; font-size:0.95rem;
+    }
+    .icon:hover{ transform: translateY(-1px); box-shadow: 0 0 18px rgba(0,229,255,.28); }
+
+    /* Responsive */
+    @media (max-width:560px){
+      .grid{ grid-template-columns: 1fr; }
+      .title{ font-size:1.4rem; }
+      .value{ font-size:1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div class="title">Soul Service</div>
+      </div>
+      <div class="signout">
+        <button class="btn-outline" id="signOutBtn">↩ Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Signal grid -->
+    <div class="grid" id="signalGrid">
+      <div class="card">
+        <div class="label">Odd</div>
+        <div class="value" id="odd1">x14.88</div>
+        <div class="time">
+          <span class="label">Time</span>
+          <span class="chip" id="time1">5:38 PM</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Odd</div>
+        <div class="value" id="odd2">x24.88</div>
+        <div class="time">
+          <span class="label">Time</span>
+          <span class="chip" id="time2">5:48 PM</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Odd</div>
+        <div class="value" id="odd3">x10.00</div>
+        <div class="time">
+          <span class="label">Time</span>
+          <span class="chip" id="time3">5:53 PM</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Odd</div>
+        <div class="value" id="odd4">x11.89</div>
+        <div class="time">
+          <span class="label">Time</span>
+          <span class="chip" id="time4">6:01 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="row">
+      <button class="btn generate grow" id="generateBtn">GENERATE</button>
+      <button class="btn-outline" id="refreshBtn">Refresh</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="row grow">
+        <span class="label">Status</span>
+        <span class="chip" id="statusChip">Idle</span>
+      </div>
+      <div class="socials">
+        <a class="icon" href="#" title="Facebook">f</a>
+        <a class="icon" href="#" title="WhatsApp">wa</a>
+        <a class="icon" href="#" title="YouTube">yt</a>
+        <a class="icon" href="#" title="Telegram">tg</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple demo logic to randomize signals client-side
+    const $ = id => document.getElementById(id);
+
+    const slots = [
+      { odd: "x14.88", time: "5:38 PM" },
+      { odd: "x24.88", time: "5:48 PM" },
+      { odd: "x10.00", time: "5:53 PM" },
+      { odd: "x11.89", time: "6:01 PM" }
+    ];
+
+    function randOdd(min = 9, max = 25){
+      const v = (Math.random() * (max - min) + min);
+      return "x" + v.toFixed(2);
+    }
+    function nextTime(minsAhead = 5){
+      const d = new Date(Date.now() + minsAhead * 60000);
+      return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+    function generateSignals(){
+      $("statusChip").textContent = "Generating…";
+      $("statusChip").style.color = "#07101a";
+      $("statusChip").style.background = "linear-gradient(135deg, #ffd16633, #ffd16622)";
+
+      // Randomize demo values (replace with backend call)
+      const deltas = [4, 10, 15, 22];
+      for(let i=0;i<4;i++){
+        const oddId = "odd"+(i+1);
+        const timeId = "time"+(i+1);
+        $(oddId).textContent = randOdd(9 + i*1.5, 12 + i*3.8);
+        $(timeId).textContent = nextTime(deltas[i]);
+      }
+
+      setTimeout(()=>{
+        $("statusChip").textContent = "Ready";
+        $("statusChip").style.color = "#00e5ff";
+        $("statusChip").style.background = "rgba(0,229,255,.08)";
+      }, 500);
+    }
+
+    $("generateBtn").addEventListener("click", generateSignals);
+    $("refreshBtn").addEventListener("click", () => {
+      // Reset to initial demo state
+      $("statusChip").textContent = "Idle";
+      slots.forEach((s, i) => {
+        $("odd"+(i+1)).textContent = s.odd;
+        $("time"+(i+1)).textContent = s.time;
+      });
+    });
+
+    $("signOutBtn").addEventListener("click", () => {
+      alert("Sign out clicked (wire to real auth).");
+    });
+  </script>
+</body>
+</html>
